@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f2efff;--sf:#fff;--sf2:#e9e4ff;--tx:#241f4a;--mu:#6b6598;--ac:#6d4aff;--on:#fff;--gold:#e89b00;--ok:#0fa56c;--bad:#e24b4b;--bd:#d9d2ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15112f;--sf:#221c4a;--sf2:#2c2560;--tx:#f1eeff;--mu:#a9a2d6;--ac:#9b82ff;--on:#1a1240;--gold:#ffc83d;--ok:#3ddc97;--bad:#ff7a7a;--bd:#3a3277;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15112f;--sf:#221c4a;--sf2:#2c2560;--tx:#f1eeff;--mu:#a9a2d6;--ac:#9b82ff;--on:#1a1240;--gold:#ffc83d;--ok:#3ddc97;--bad:#ff7a7a;--bd:#3a3277;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.4 Fredoka,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:18px 14px 60px}
+h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.2px}
+header p{margin:2px 0 14px;color:var(--mu)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--bd);background:var(--sf);border-radius:12px;padding:8px 12px;transition:transform .08s}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.card,.hero{background:var(--sf);border:2px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.hero{display:flex;gap:12px;align-items:center}
+.av{font-size:38px;width:58px;height:58px;display:grid;place-items:center;background:var(--sf2);border-radius:50%;flex:none}
+.hero .in{flex:1;min-width:0}
+.hero b{font-size:19px}
+.bar{height:12px;background:var(--sf2);border-radius:9px;overflow:hidden;margin:6px 0 3px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff8a3d);border-radius:9px;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+small,.mu{color:var(--mu);font-size:13px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px}
+.tabs button{flex:1;font-weight:600}
+.tabs .on,.chips .on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{padding:5px 10px;font-size:14px;border-radius:20px}
+input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center}
+ul,ol{list-style:none;margin:0;padding:0}
+.q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:8px}
+.q .t{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.act{display:flex;gap:6px;flex-wrap:wrap}textarea{width:100%;font:inherit;color:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);margin-top:10px}
+.q.s1{border-color:var(--ok)}.q.s3{border-color:var(--gold)}.q.s2{opacity:.65;border-style:dashed}
+.q .ic{font-size:24px}
+.tag{display:inline-block;font-size:12px;background:var(--sf2);border-radius:8px;padding:1px 7px;margin:3px 4px 0 0;color:var(--mu)}
+.tag.x{color:var(--gold);font-weight:600}
+.ok{background:var(--ok);border-color:var(--ok);color:#06241a;font-weight:600}
+.no{color:var(--bad)}.gold{background:var(--gold);border-color:var(--gold);color:#2a1a00;font-weight:600}
+.lb{display:block;width:100%;text-align:left;padding:10px;margin-bottom:8px;border-radius:14px}
+.lb.me{border-color:var(--ac);background:var(--sf2)}
+.lb .top{display:flex;gap:10px;align-items:center}
+.rk{width:32px;text-align:center;font-size:22px;font-weight:700}
+.lb .av{width:40px;height:40px;font-size:24px}
+.lb .nm{flex:1;min-width:0;font-weight:600}
+.lb .sc{font-weight:700;color:var(--gold);font-size:18px}
+.more{margin-top:8px;padding-top:8px;border-top:2px dashed var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bd{background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:10px;text-align:center}
+.bd .e{font-size:34px}.bd.lock{opacity:.45;filter:grayscale(1)}
+.bd.got{border-color:var(--gold)}
+.av-pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.av-pick button{font-size:26px;padding:4px 8px}.av-pick .on{border-color:var(--ac);background:var(--sf2)}
+#toast{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#toast div{background:var(--ac);color:var(--on);font-weight:700;padding:9px 16px;border-radius:20px;animation:pop 2.6s both}
+@keyframes pop{0%{transform:translateY(20px) scale(.8);opacity:0}12%{transform:none;opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#toast div{animation:none}.bar i{transition:none}}
+.note{color:var(--mu);text-align:center;margin:10px 0}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><h1>Study Quest</h1><p>Set today’s quests. Come back and report in. Level up together.</p></header>
+<div id="msg" class="note" hidden></div>
+
+<section id="gate" class="card" hidden>
+ <b>Create your hero</b>
+ <div class="av-pick" id="avs"></div>
+ <input id="nm" type="text" maxlength="18" placeholder="Hero name" aria-label="Hero name">
+ <p><button class="pri" id="go">Start playing</button></p>
+</section>
+
+<div id="game" hidden>
+ <div class="hero" id="hero"></div>
+ <nav class="tabs"><button data-tab="q" class="on">Quests</button><button data-tab="b">Leaderboard</button><button data-tab="a">Badges</button></nav>
+
+ <section id="t-q">
+  <div class="card" id="add">
+   <input id="gt" type="text" maxlength="80" placeholder="What will you study today?" aria-label="New quest">
+   <div class="chips" id="cats"></div>
+   <div class="chips" id="sizes"></div>
+   <button class="pri" id="addb">Accept quest</button>
+  </div>
+  <div id="past"></div><div id="side"></div>
+  <div id="today"></div>
+ </section>
+
+ <section id="t-b" hidden>
+  <div class="chips" id="sorts"><button data-s="xp" class="on">Most XP</button><button data-s="streak">Longest streak</button><button data-s="badges">Most badges</button></div>
+  <ol id="board"></ol>
+  <div class="card"><b>Share your score</b><p class="mu" style="margin:2px 0 10px">After each session, copy your code and post it in the group chat. Paste everyone’s codes below to update the leaderboard.</p><div class="act"><button class="pri" id="cpy">Copy my code</button><button id="bun">Copy all codes</button><button id="bak">Copy backup</button></div><textarea id="codes" rows="3" placeholder="Paste friends’ codes here" aria-label="Friends’ codes"></textarea><p style="margin:8px 0 0"><button id="addc">Update leaderboard</button></p><p class="mu" style="margin:10px 0 0">Your progress is saved on this device only. Keep a backup in case you clear your browser; paste it above to restore.</p></div>
+ </section>
+
+ <section id="t-a" hidden><div id="badges" class="grid"></div></section>
+</div>
+<div id="toast" aria-live="polite"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS={read:["📖","Reading"],write:["✍️","Writing"],practice:["🧪","Practice"],review:["🔁","Review"],focus:["🎯","Deep focus"]};
+const SIZES={1:["Quick",10],2:["Standard",25],3:["Boss",50]};
+const BONUS={read:10,write:12,practice:12,review:8,focus:15};
+const pts=g=>SIZES[g.z][1]+(g.s==3||g.q?BONUS[g.c]:0);
+const SIDE={read:["Read one extra article","Skim a chapter you haven’t opened yet"],write:["Write a 5-sentence summary of what you learned today","Draft one practice answer"],practice:["Solve 3 extra practice problems","Redo one problem you got wrong"],review:["Review yesterday’s notes for 10 minutes","Quiz yourself on 5 key terms"],focus:["Do one 20-minute distraction-free sprint","Tidy your desk, then study 15 more minutes"]};
+const AVS=["🦊","🐼","🦉","🐙","🦄","🐲","🐸","🦁"];
+const TITLES=["Rookie","Apprentice","Scholar","Adept","Sage","Master","Legend"];
+const BADGES=[
+["🌱","First step","Complete your first quest",s=>s.done>=1],
+["📚","Bookworm","Finish 5 Reading quests",s=>(s.c.read||0)>=5],
+["🖋️","Scribe","Finish 5 Writing quests",s=>(s.c.write||0)>=5],
+["⚗️","Alchemist","Finish 5 Practice quests",s=>(s.c.practice||0)>=5],
+["🧠","Memory keeper","Finish 5 Review quests",s=>(s.c.review||0)>=5],
+["🔭","Laser focus","Finish 5 Deep focus quests",s=>(s.c.focus||0)>=5],
+["🐉","Boss slayer","Beat 3 Boss quests",s=>s.boss>=3],
+["🌈","All-rounder","Finish a quest in every category",s=>Object.keys(CATS).every(k=>s.c[k])],
+["🌟","Perfect day","Finish every quest on a day with 3 or more",s=>s.perfect>=1],
+["🔥","On fire","Reach a 3-day streak",s=>s.best>=3],
+["🏆","Week warrior","Reach a 7-day streak",s=>s.best>=7],
+["💪","Comeback","Finish a quest after missing one",s=>s.comeback],
+["🚀","Overachiever","Exceed the goal on 3 quests",s=>s.over>=3],
+["🧭","Side hustler","Finish 3 side quests",s=>s.side>=3]
+].map(([i,n,d,t])=>({i,n,d,t}));
+let friends={},me=null,tab="q",sort="xp",cat="read",size=2,open=null,canW=true,av=AVS[0],offer=null,hide="";
+function newOffer(){const k=Object.keys(CATS),c=k[Math.floor(Math.random()*k.length)],l=SIDE[c];offer={c,t:l[Math.floor(Math.random()*l.length)]}}
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const goalsOf=p=>(Array.isArray(p&&p.goals)?p.goals:[]).filter(x=>x&&SIZES[x.z]&&CATS[x.c]&&typeof x.d==="string");
+function stat(p){
+ const g=goalsOf(p),by={},c={};let xp=0,done=0,boss=0,perfect=0,comeback=false,minMiss="9",best=0,run=0,over=0,side=0;
+ g.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x);if(x.s==2&&x.d<minMiss)minMiss=x.d});
+ g.forEach(x=>{if(x.s==1||x.s==3){done++;xp+=pts(x);if(x.s==3)over++;if(x.q)side++;c[x.c]=(c[x.c]||0)+1;if(x.z==3)boss++;if(x.d>minMiss)comeback=true}});
+ const now=new Date();
+ for(let i=119;i>=0;i--){
+  const d=new Date(now);d.setDate(d.getDate()-i);const a0=by[key(d)]||[],a=a0.filter(x=>!x.q);
+  const dn=a0.filter(x=>x.s==1||x.s==3).length,bad=a.filter(x=>x.s==2||(x.s==0&&i>0)).length;
+  if(a.length>=3&&a.every(x=>x.s==1||x.s==3)){perfect++;xp+=20}
+  if(dn&&!bad)run++;else if(!(i==0&&!bad))run=0;
+  best=Math.max(best,run);
+ }
+ const lvl=Math.floor(Math.sqrt(xp/40))+1;
+ const s={xp,done,over,side,boss,perfect,comeback,best,streak:run,c,lvl,lo:40*(lvl-1)**2,hi:40*lvl**2};
+ s.badges=BADGES.filter(b=>b.t(s));return s;
+}
+const nameOf=p=>String(p&&p.name||"Player").slice(0,18);
+const avOf=p=>String(p&&p.av||"🦊").slice(0,4);
+function toast(t){const d=document.createElement("div");d.textContent=t;$("#toast").append(d);setTimeout(()=>d.remove(),2700)}
+function note(t){$("#msg").hidden=!t;$("#msg").textContent=t||""}
+function store(){try{localStorage.setItem("sq1",JSON.stringify(me));localStorage.setItem("sq1f",JSON.stringify(friends))}catch(e){note("This browser can’t save progress. Keep this tab open.")}}
+function save(mut){
+ const before=stat(me),next={...me,goals:goalsOf(me).map(x=>({...x}))};mut(next);
+ const after=stat(next);me=next;render();
+ store();
+ if(after.xp>before.xp)toast("+"+(after.xp-before.xp)+" XP"+(after.over>before.over?" with exceeded bonus":""));
+ if(after.lvl>before.lvl)toast("Level up! You’re now level "+after.lvl);
+ after.badges.filter(b=>!before.badges.includes(b)).forEach(b=>toast(b.i+" Badge unlocked: "+b.n));
+}
+const qrow=g=>`<li class="q s${g.s}"><span class="ic">${CATS[g.c][0]}</span><div class="t"><b>${esc(g.t)}</b><br><span class="tag">${CATS[g.c][1]}</span>${g.q?`<span class="tag x">Side quest</span>`:`<span class="tag">${SIZES[g.z][0]}</span>`}<span class="tag x">+${pts(g)} XP</span>${g.s==3?`<span class="tag x">Exceeded</span>`:""}</div>`+
+ (!canW?"":g.s==0?`${g.q?`<div class="act"><button class="ok" data-a="done" data-id="${esc(g.id)}">Done</button><button data-a="skip" data-id="${esc(g.id)}">Skip</button></div>`:`<div class="act"><button class="ok" data-a="done" data-id="${esc(g.id)}">Done</button><button class="gold" data-a="over" data-id="${esc(g.id)}">Exceeded +${BONUS[g.c]}</button><button class="no" data-a="miss" data-id="${esc(g.id)}">Missed</button></div>`}`:`<div class="act"><button data-a="undo" data-id="${esc(g.id)}">Undo</button></div>`)+`</li>`;
+function render(){
+ $("#gate").hidden=!!me;$("#game").hidden=!me;
+ if(!me)return;
+ const s=stat(me),t=key(new Date()),g=goalsOf(me);
+ $("#add").hidden=!canW;
+ $("#hero").innerHTML=`<div class="av">${esc(avOf(me))}</div><div class="in"><b>${esc(nameOf(me))}</b> <small>${TITLES[Math.min(s.lvl-1,TITLES.length-1)]}, level ${s.lvl}</small><div class="bar"><i style="width:${Math.round((s.xp-s.lo)/(s.hi-s.lo)*100)}%"></i></div><small>${s.xp} XP, ${s.hi-s.xp} to next level. Streak: ${s.streak} 🔥</small></div>`;
+ const past=g.filter(x=>x.s==0&&x.d<t&&!x.q),td=g.filter(x=>x.d==t);
+ $("#past").innerHTML=past.length?`<div class="card"><b>Report in on earlier quests</b><p class="mu" style="margin:2px 0 10px">Did you finish these?</p><ul>${past.map(qrow).join("")}</ul></div>`:"";
+ const reg=td.filter(x=>!x.q),sq=td.filter(x=>x.q),can=canW&&reg.length>0&&reg.every(x=>x.s!=0)&&reg.some(x=>x.s==1||x.s==3)&&!sq.some(x=>x.s==0)&&sq.length<3&&hide!=t;
+ if(!can)offer=null;else if(!offer)newOffer();
+ $("#side").innerHTML=offer?`<div class="card"><b>Side quest unlocked</b><p class="mu" style="margin:2px 0 10px">You cleared today’s quests. Want a bonus challenge? It’s optional, and skipping costs you nothing.</p><div class="q s0" style="margin:0 0 10px"><span class="ic">${CATS[offer.c][0]}</span><div class="t"><b>${esc(offer.t)}</b><br><span class="tag">${CATS[offer.c][1]}</span><span class="tag x">+${SIZES[2][1]+BONUS[offer.c]} XP</span></div></div><div class="act"><button class="pri" data-side="yes">Accept</button><button data-side="new">Another idea</button><button data-side="no">Not now</button></div></div>`:"";
+ $("#today").innerHTML=`<b>Today’s quests</b><ul style="margin-top:8px">${td.length?td.map(qrow).join(""):`<li class="note">No quests yet. Accept your first one above.</li>`}</ul>`;
+ const rows=Object.entries(friends).map(([id,f])=>({id,p:{name:f.n,av:f.a},s:{xp:f.x,lvl:f.l,streak:f.k,best:f.b,done:f.d,badges:(f.g||[]).map(i=>BADGES[i]).filter(Boolean)}})).concat([{id:me.id,p:me,s}]);
+ const val=r=>sort=="xp"?r.s.xp:sort=="streak"?r.s.streak:r.s.badges.length;
+ rows.sort((a,b)=>val(b)-val(a)||b.s.xp-a.s.xp);
+ $("#board").innerHTML=rows.map((r,i)=>`<li><button class="lb${r.id==me.id?" me":""}" data-open="${esc(r.id)}"><div class="top"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="av">${esc(avOf(r.p))}</span><span class="nm">${esc(nameOf(r.p))}${r.id==me.id?" (you)":""}<br><small>Level ${r.s.lvl}, streak ${r.s.streak}</small></span><span class="sc">${val(r)}</span></div>`+
+  (open==r.id?`<div class="more">${r.s.badges.length?r.s.badges.map(b=>`<span title="${esc(b.n)}" style="font-size:26px">${b.i}</span>`).join(" "):`<small>No badges yet.</small>`}<br><small>${r.s.done} quests completed, ${r.s.xp} XP, best streak ${r.s.best}</small></div>`:"")+`</button></li>`).join("");
+ $("#badges").innerHTML=BADGES.map(b=>{const got=s.badges.includes(b);return `<div class="bd ${got?"got":"lock"}"><div class="e">${b.i}</div><b>${b.n}</b><br><small>${b.d}</small></div>`}).join("");
+}
+function chips(el,items,cur,fn){el.innerHTML=items.map(([k,l])=>`<button data-k="${k}" class="${k==cur?"on":""}">${l}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;fn(b.dataset.k);$$("#"+el.id+" button").forEach(x=>x.classList.toggle("on",x==b))}}
+chips($("#cats"),Object.entries(CATS).map(([k,v])=>[k,v[0]+" "+v[1]]),cat,k=>cat=k);
+chips($("#sizes"),Object.entries(SIZES).map(([k,v])=>[k,v[0]+" +"+v[1]]),size,k=>size=+k);
+$("#avs").innerHTML=AVS.map(a=>`<button class="${a==av?"on":""}">${a}</button>`).join("");
+$("#avs").onclick=e=>{const b=e.target.closest("button");if(!b)return;av=b.textContent;$$("#avs button").forEach(x=>x.classList.toggle("on",x==b))};
+$("#go").onclick=()=>{const n=$("#nm").value.trim();if(n.length<2){$("#nm").focus();return}
+ me={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:n,av,goals:[]};store();render()};
+$("#addb").onclick=()=>{const v=$("#gt").value.trim();if(v.length<2){$("#gt").focus();return}
+ $("#gt").value="";save(n=>n.goals.push({id:Date.now().toString(36),t:v,c:cat,z:size,d:key(new Date()),s:0}))};
+$("#gt").onkeydown=e=>{if(e.key=="Enter")$("#addb").click()};
+$("#side").onclick=e=>{const b=e.target.closest("[data-side]");if(!b)return;const a=b.dataset.side;
+ if(a=="new"){newOffer();render()}
+ else if(a=="no"){hide=key(new Date());render()}
+ else if(a=="yes"&&offer){const o=offer;offer=null;save(n=>n.goals.push({id:Date.now().toString(36),t:o.t,c:o.c,z:2,q:1,d:key(new Date()),s:0}))}};
+$("#t-q").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const m={done:1,miss:2,undo:0,over:3}[b.dataset.a];if(b.dataset.a=="skip"){save(n=>{n.goals=n.goals.filter(y=>y.id!=b.dataset.id)});return}
+ save(n=>{const x=n.goals.find(y=>y.id==b.dataset.id);if(x)x.s=m})};
+$("#sorts").onclick=e=>{const b=e.target.closest("button");if(!b)return;sort=b.dataset.s;$$("#sorts button").forEach(x=>x.classList.toggle("on",x==b));render()};
+$("#board").onclick=e=>{const b=e.target.closest("[data-open]");if(!b)return;open=open==b.dataset.open?null:b.dataset.open;render()};
+$$(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$(".tabs button").forEach(x=>x.classList.toggle("on",x==b));["q","b","a"].forEach(k=>$("#t-"+k).hidden=k!=tab)});
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),unb=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
+const num=v=>Math.max(0,Math.min(1e6,Math.floor(+v||0)));
+const mine=()=>{const s=stat(me);return "SQ1."+b64({i:me.id,n:nameOf(me),a:avOf(me),x:s.xp,l:s.lvl,k:s.streak,b:s.best,d:s.done,g:s.badges.map(b=>BADGES.indexOf(b)),t:Date.now()})};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){prompt("Copy this:",t)}};
+$("#cpy").onclick=()=>copy(mine(),"Code copied. Paste it in the group chat.");
+$("#bun").onclick=()=>copy([mine(),...Object.values(friends).map(f=>f.c)].join("\n"),"All codes copied");
+$("#bak").onclick=()=>copy("SQB1."+b64(me),"Backup copied. Keep it somewhere safe.");
+$("#addc").onclick=()=>{let n=0;($("#codes").value.match(/SQB?1\.[A-Za-z0-9+\/=]+/g)||[]).forEach(c=>{try{const o=unb(c.slice(c.indexOf(".")+1));
+ if(c[2]=="B"){if(o&&o.id&&Array.isArray(o.goals)&&confirm("Restore this backup? It replaces the progress on this device.")){me={id:String(o.id),name:nameOf(o),av:avOf(o),goals:goalsOf(o)};n++}return}
+ const i=String(o.i||"").slice(0,30),t=Math.floor(+o.t)||0;if(!/^[a-z0-9]{3,30}$/.test(i)||(me&&i==me.id))return;if(friends[i]&&friends[i].t>=t)return;
+ friends[i]={n:String(o.n||"Player").slice(0,18),a:String(o.a||"🦊").slice(0,4),x:num(o.x),l:Math.max(1,num(o.l)),k:num(o.k),b:num(o.b),d:num(o.d),g:(Array.isArray(o.g)?o.g:[]).map(Number).filter(v=>v>=0&&v<BADGES.length),t,c};n++}catch(e){}});
+ $("#codes").value="";if(me)store();render();toast(n?"Updated "+n+" player"+(n>1?"s":""):"No new codes found")};
+try{me=JSON.parse(localStorage.getItem("sq1"))}catch(e){}
+try{friends=JSON.parse(localStorage.getItem("sq1f"))||{}}catch(e){}
+if(!me||typeof me!="object"||!me.id)me=null;
+render();
+</script></body></html>
