@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f2efff;--sf:#fff;--sf2:#e9e4ff;--tx:#241f4a;--mu:#6b6598;--ac:#6d4aff;--on:#fff;--gold:#e89b00;--ok:#0fa56c;--bad:#e24b4b;--bd:#d9d2ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15112f;--sf:#221c4a;--sf2:#2c2560;--tx:#f1eeff;--mu:#a9a2d6;--ac:#9b82ff;--on:#1a1240;--gold:#ffc83d;--ok:#3ddc97;--bad:#ff7a7a;--bd:#3a3277;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15112f;--sf:#221c4a;--sf2:#2c2560;--tx:#f1eeff;--mu:#a9a2d6;--ac:#9b82ff;--on:#1a1240;--gold:#ffc83d;--ok:#3ddc97;--bad:#ff7a7a;--bd:#3a3277;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.4 Fredoka,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:18px 14px 60px}
+h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.2px}
+header p{margin:2px 0 14px;color:var(--mu)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--bd);background:var(--sf);border-radius:12px;padding:8px 12px;transition:transform .08s}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.card,.hero{background:var(--sf);border:2px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.hero{display:flex;gap:12px;align-items:center}
+.av{font-size:38px;width:58px;height:58px;display:grid;place-items:center;background:var(--sf2);border-radius:50%;flex:none}
+.hero .in{flex:1;min-width:0}
+.hero b{font-size:19px}
+.bar{height:12px;background:var(--sf2);border-radius:9px;overflow:hidden;margin:6px 0 3px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff8a3d);border-radius:9px;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+small,.mu{color:var(--mu);font-size:13px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px}
+.tabs button{flex:1;font-weight:600;font-size:14px;padding:8px 2px}
+.tabs .on,.chips .on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{padding:5px 10px;font-size:14px;border-radius:20px}
+input[type=text],input[type=number]{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center}
+ul,ol{list-style:none;margin:0;padding:0}
+.q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:8px}
+.q .t{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.act{display:flex;gap:6px;flex-wrap:wrap}textarea{width:100%;font:inherit;color:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);margin-top:10px}
+.q.s1{border-color:var(--ok)}.q.s3{border-color:var(--gold)}.q.s2{opacity:.65;border-style:dashed}
+.q .ic{font-size:24px}
+.tag{display:inline-block;font-size:12px;background:var(--sf2);border-radius:8px;padding:1px 7px;margin:3px 4px 0 0;color:var(--mu)}
+.tag.x{color:var(--gold);font-weight:600}
+.ok{background:var(--ok);border-color:var(--ok);color:#06241a;font-weight:600}
+.no{color:var(--bad)}.gold{background:var(--gold);border-color:var(--gold);color:#2a1a00;font-weight:600}
+.lb{display:block;width:100%;text-align:left;padding:10px;margin-bottom:8px;border-radius:14px}
+.lb.me{border-color:var(--ac);background:var(--sf2)}
+.lb .top{display:flex;gap:10px;align-items:center}
+.rk{width:32px;text-align:center;font-size:22px;font-weight:700}
+.lb .av{width:40px;height:40px;font-size:24px}
+.lb .nm{flex:1;min-width:0;font-weight:600}
+.lb .sc{font-weight:700;color:var(--gold);font-size:18px}
+.more{margin-top:8px;padding-top:8px;border-top:2px dashed var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bd{background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:10px;text-align:center}
+.bd .e{font-size:34px}.bd.lock{opacity:.45;filter:grayscale(1)}
+.bd.got{border-color:var(--gold)}
+.av-pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.av-pick button{font-size:26px;padding:4px 8px}.av-pick .on{border-color:var(--ac);background:var(--sf2)}
+#toast{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#toast div{background:var(--ac);color:var(--on);font-weight:700;padding:9px 16px;border-radius:20px;animation:pop 2.6s both}
+@keyframes pop{0%{transform:translateY(20px) scale(.8);opacity:0}12%{transform:none;opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#toast div{animation:none}.bar i{transition:none}}
+.note{color:var(--mu);text-align:center;margin:10px 0}
+select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:8px;max-width:100%}.bd.got.rr{border-color:#4aa8ff}.bd.got.re{border-color:#b66bff}.bd.got.rl{border-color:var(--gold);box-shadow:0 0 14px var(--gold)}.rt{font-size:12px;color:var(--mu)}.lk{display:inline-block;border:2px solid var(--bd);background:var(--sf);border-radius:12px;padding:8px 12px;color:var(--ac);text-decoration:none;font-weight:600}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><h1>Study Quest</h1><p>Set today’s quests. Come back and report in. Level up together.</p></header>
+<div id="msg" class="note" hidden></div>
+
+<section id="gate" class="card" hidden>
+ <b>Create your hero</b>
+ <div class="av-pick" id="avs"></div>
+ <input id="nm" type="text" maxlength="18" placeholder="Hero name" aria-label="Hero name">
+ <p><button class="pri" id="go">Start playing</button></p>
+</section>
+
+<div id="game" hidden>
+ <div class="hero" id="hero"></div>
+ <nav class="tabs"><button data-tab="q" class="on">Quests</button><button data-tab="b">Board</button><button data-tab="a">Badges</button><button data-tab="s">Shop</button><button data-tab="c">Cards</button></nav>
+
+ <section id="t-q">
+  <div id="mot"></div><div id="rev"></div>
+  <div class="card"><b>Focus timer</b> <small>+15 XP per sprint</small><div class="row" style="margin-top:8px;justify-content:space-between"><span id="fclock" style="font-size:30px;font-weight:700">25:00</span><button class="pri" id="fgo">Start 25-minute sprint</button></div></div>
+  <div class="card" id="add">
+   <input id="gt" type="text" maxlength="80" placeholder="What will you study today?" aria-label="New quest">
+   <div class="chips" id="cats"></div>
+   <div class="chips" id="sizes"></div>
+   <button class="pri" id="addb">Accept quest</button>
+  </div>
+  <div id="past"></div><div id="side"></div>
+  <div id="today"></div>
+  <div class="card" id="mock"><b>📝 Log a mock test</b><p class="mu" style="margin:2px 0 8px">Taking a mock earns XP just for showing up, plus a bonus for beating your last score.</p><select id="mex" aria-label="Exam"><option>JEE Main</option><option>JEE Advanced</option><option>MHT-CET</option><option>Other</option></select><div class="row" style="margin-top:8px"><input id="msc" type="number" placeholder="Your score" aria-label="Your score" style="width:50%"><input id="mto" type="number" placeholder="Out of" aria-label="Total marks" style="width:50%"></div><p style="margin:8px 0 0"><button class="pri" id="mgo">Log mock test</button></p><div id="mlist" style="margin-top:10px"></div></div>
+  <div class="card" id="pyq"><b>📚 Past-paper tracker</b><p class="mu" style="margin:2px 0 8px">Solve a real past paper from the official site, then log your score here. Real papers earn +15 bonus XP.</p><div id="ptrack"></div><select id="pex" aria-label="Exam"><option>JEE Main</option><option>JEE Advanced</option><option>MHT-CET</option></select><div class="row" style="margin-top:8px"><select id="pyr" aria-label="Year"></select><input id="ppp" type="text" maxlength="30" placeholder="Paper or shift" aria-label="Paper or shift"></div><div class="row" style="margin-top:8px"><input id="psc" type="number" placeholder="Your score" aria-label="Your score" style="width:50%"><input id="pto" type="number" placeholder="Out of" aria-label="Total marks" style="width:50%"></div><p style="margin:8px 0"><button class="pri" id="pgo">Log past paper</button></p><div class="act"><a class="lk" href="https://jeeadv.ac.in" target="_blank" rel="noopener noreferrer">JEE Advanced</a><a class="lk" href="https://jeemain.nta.nic.in" target="_blank" rel="noopener noreferrer">JEE Main (NTA)</a><a class="lk" href="https://cetcell.mahacet.org" target="_blank" rel="noopener noreferrer">MHT-CET Cell</a></div><p class="mu" style="margin:8px 0 0;font-size:13px">On JEE Advanced, open Archives, then Past question papers. These sites belong to the exam bodies, so their layouts can change.</p></div>
+  <div class="card"><b>⚡ Quick quiz</b> <small>5 questions, +4 XP per correct answer</small><div id="quiz" style="margin-top:8px"><div id="qz"></div></div></div>
+ </section>
+
+ <section id="t-b" hidden>
+  <div id="team"></div><div class="chips" id="sorts"><button data-s="wk" class="on">This week</button><button data-s="xp">Most XP</button><button data-s="streak">Longest streak</button><button data-s="badges">Most badges</button></div>
+  <ol id="board"></ol>
+  <div class="card"><b>Share your score</b><p class="mu" style="margin:2px 0 10px">After each session, copy your code and post it in the group chat. Paste everyone’s codes below to update the leaderboard.</p><div class="act"><button class="pri" id="cpy">Copy my code</button><button id="bun">Copy all codes</button><button id="bak">Copy backup</button></div><textarea id="codes" rows="3" placeholder="Paste friends’ codes here" aria-label="Friends’ codes"></textarea><p style="margin:8px 0 0"><button id="addc">Update leaderboard</button></p><p class="mu" style="margin:10px 0 0">Your progress is saved on this device only. Keep a backup in case you clear your browser; paste it above to restore.</p></div>
+ </section>
+
+ <section id="t-a" hidden><div id="badges" class="grid"></div></section>
+ <section id="t-s" hidden><div id="shop"></div></section>
+ <section id="t-c" hidden><div class="chips" id="fsub"></div><div id="fc"></div></section>
+</div>
+<div id="toast" aria-live="polite"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS={read:["📖","Reading"],write:["✍️","Writing"],practice:["🧪","Practice"],review:["🔁","Review"],focus:["🎯","Deep focus"]};
+const SIZES={1:["Quick",10],2:["Standard",25],3:["Boss",50]};
+const BONUS={read:10,write:12,practice:12,review:8,focus:15};
+const UNIT={read:["hour",60,[0.5,1,1.5,2,3]],write:["page",20,[1,2,3,5,8]],practice:["problem",6,[5,10,15,25,40]],review:["topic",20,[1,2,3,4,6]],focus:["session",25,[1,2,3,4,6]]};
+const hz=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),lucky=g=>!g.q&&hz(g.id)%4==0;
+const pts=g=>((g.a?Math.round(g.a*UNIT[g.c][1]/2):SIZES[g.z][1])+(g.s==3||g.q?BONUS[g.c]:0))*(lucky(g)?2:1);
+const lbl=g=>g.a?g.a+" "+UNIT[g.c][0]+(g.a==1?"":"s"):SIZES[g.z][0];
+const wkOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return key(x)};
+const FORMS=["🥚","🐣","🐥","🦆","🦅","🐲"],pet=l=>FORMS[Math.min(5,Math.floor((l-1)/2))];
+const RN={c:"Common",r:"Rare",e:"Epic",l:"Legendary"},BOSSES=["Procrastination Dragon","Distraction Hydra","Exam Kraken","Burnout Golem"];
+const SHOP=["🦖","🐺","🦋","🚀","🔮"].map((v,i)=>({id:"a"+i,k:"av",v,n:"Avatar "+v,p:i<3?40:60})).concat([{id:"t0",k:"th",v:"#1f8fd1",n:"Ocean theme",p:50},{id:"t1",k:"th",v:"#1f9d6b",n:"Forest theme",p:50},{id:"t2",k:"th",v:"#e8693a",n:"Sunset theme",p:50},{id:"t3",k:"th",v:"#d6457f",n:"Rose theme",p:50},{id:"n0",k:"ti",v:"The Scholar",n:"Title: The Scholar",p:60},{id:"n1",k:"ti",v:"Night Owl",n:"Title: Night Owl",p:60},{id:"n2",k:"ti",v:"Quest Master",n:"Title: Quest Master",p:100},{id:"s0",k:"sh",v:"",n:"Streak shield",p:80}]);
+const PRICE=Object.fromEntries(SHOP.map(x=>[x.id,x.p]));
+const FC={P:[
+["Units & Measurements","Dimensional formula of pressure?","ML⁻¹T⁻²"],
+["Kinematics","Equations of motion for constant acceleration?","v = u + at, s = ut + ½at², v² = u² + 2as"],
+["Laws of Motion","Limiting friction in terms of the normal force?","f = μN (static friction can be at most μₛN)"],
+["Work, Energy & Power","Work–energy theorem?","Net work done = change in kinetic energy (W = ΔKE)"],
+["Rotational Motion","Moment of inertia of a solid sphere about a diameter?","(2/5)MR²"],
+["Gravitation","Escape velocity from Earth’s surface?","√(2gR), about 11.2 km/s"],
+["Solids & Liquids","Bernoulli’s equation?","P + ½ρv² + ρgh = constant (steady flow of an ideal fluid)"],
+["Thermodynamics","First law of thermodynamics?","ΔU = Q − W (heat added minus work done by the gas)"],
+["Kinetic Theory","Average kinetic energy per molecule of an ideal gas?","(3/2)kT"],
+["Oscillations & Waves","Time period of a spring–mass system?","T = 2π√(m/k)"],
+["Electrostatics","Coulomb’s law?","F = kq₁q₂/r², with k = 1/(4πε₀) ≈ 9 × 10⁹ N·m²/C²"],
+["Current Electricity","Kirchhoff’s two laws?","Junction rule: ΣI = 0. Loop rule: ΣV = 0."],
+["Magnetism","Magnetic force on a moving charge?","F = qvB sinθ (direction from v × B)"],
+["EMI & AC","Faraday’s law of induction?","Induced emf = −dΦ/dt"],
+["EM Waves","Speed of EM waves in vacuum in terms of μ₀ and ε₀?","c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s"],
+["Optics","Thin lens formula?","1/v − 1/u = 1/f (Cartesian sign convention)"],
+["Dual Nature","Einstein’s photoelectric equation?","hν = φ + KEmax"],
+["Atoms & Nuclei","Radioactive decay law and half-life?","N = N₀e^(−λt), T½ = 0.693/λ"],
+["Electronic Devices","What happens to a p–n junction in forward bias?","The depletion layer narrows and current flows easily"]],
+C:[
+["Mole Concept","Number of particles in one mole?","6.022 × 10²³ (moles = mass ÷ molar mass)"],
+["Atomic Structure","Energy of the nth level in hydrogen?","Eₙ = −13.6/n² eV"],
+["Chemical Bonding","Shape of NH₃ by VSEPR?","Trigonal pyramidal (sp³ with one lone pair)"],
+["States of Matter","Ideal gas equation?","PV = nRT"],
+["Chemical Thermodynamics","Gibbs energy and spontaneity?","ΔG = ΔH − TΔS, and a process is spontaneous if ΔG < 0"],
+["Chemical Equilibrium","Le Chatelier’s principle?","A system at equilibrium shifts to oppose any change in conditions"],
+["Ionic Equilibrium","pH and pOH relation at 25 °C?","pH = −log[H⁺], and pH + pOH = 14"],
+["Redox Reactions","Oxidation number of Mn in KMnO₄?","+7"],
+["Solutions","Raoult’s law for an ideal solution?","Partial vapour pressure of a component = its mole fraction × its pure-component vapour pressure"],
+["Electrochemistry","Nernst equation at 298 K?","E = E° − (0.059/n) log Q"],
+["Chemical Kinetics","Half-life of a first-order reaction?","t½ = 0.693/k, independent of the initial concentration"],
+["Periodic Table","Trend in atomic radius?","Decreases across a period and increases down a group"],
+["s-Block Elements","Reactivity trend of alkali metals?","Increases down the group"],
+["p-Block Elements","Most electronegative element?","Fluorine"],
+["d & f Block","What is lanthanoid contraction?","A steady decrease in size across the lanthanoids, due to poor shielding by 4f electrons"],
+["Coordination Compounds","Coordination number of [Fe(CN)₆]³⁻?","6 (octahedral)"],
+["Metallurgy","Froth flotation is used to concentrate which ores?","Sulphide ores"],
+["General Organic Chemistry","What is the inductive effect?","Permanent polarisation of a σ bond because of electronegativity difference"],
+["Hydrocarbons","Markovnikov’s rule?","In HX addition to an unsymmetrical alkene, hydrogen goes to the carbon that already has more hydrogens"],
+["Haloalkanes & Haloarenes","Rate laws of SN1 and SN2?","SN1: rate = k[RX], favoured for 3° halides. SN2: rate = k[RX][Nu], favoured for 1° halides, with inversion"],
+["Alcohols, Phenols & Ethers","What does the Lucas test distinguish?","1°, 2° and 3° alcohols (3° reacts immediately)"],
+["Aldehydes, Ketones & Acids","Which compounds give a positive Tollens’ test?","Aldehydes (silver mirror)"],
+["Amines","What does the Hoffmann bromamide reaction do?","Converts an amide into a primary amine with one carbon fewer"],
+["Biomolecules","What is a peptide bond?","The amide link between the –COOH of one amino acid and the –NH₂ of another"],
+["Polymers","Monomers of nylon-6,6?","Hexamethylenediamine and adipic acid"]],
+M:[
+["Sets & Relations","Number of subsets of a set with n elements?","2ⁿ"],
+["Functions","When does the inverse of a function exist?","When it is a bijection (one-one and onto)"],
+["Complex Numbers","Modulus of a + ib?","√(a² + b²)"],
+["Quadratic Equations","Roots of ax² + bx + c = 0?","x = (−b ± √(b² − 4ac)) / 2a"],
+["Sequences & Series","Sum of n terms of an AP?","Sₙ = (n/2)[2a + (n − 1)d]"],
+["Permutations & Combinations","Formula for nCr?","n! / (r!(n − r)!)"],
+["Binomial Theorem","General term of (x + y)ⁿ?","T(r+1) = nCr xⁿ⁻ʳ yʳ"],
+["Matrices & Determinants","Inverse of a matrix A?","A⁻¹ = adj(A)/|A|, if |A| ≠ 0"],
+["Trigonometry","Basic Pythagorean identity?","sin²θ + cos²θ = 1"],
+["Inverse Trigonometry","Principal value range of sin⁻¹x?","[−π/2, π/2]"],
+["Straight Lines","Distance from (x₁, y₁) to the line ax + by + c = 0?","|ax₁ + by₁ + c| / √(a² + b²)"],
+["Circles","Equation of a circle with centre (h, k) and radius r?","(x − h)² + (y − k)² = r²"],
+["Conic Sections","Eccentricity of a parabola, ellipse and hyperbola?","e = 1, e < 1 and e > 1"],
+["Limits","Value of lim (x→0) sin x / x?","1"],
+["Continuity & Differentiability","Relation between differentiability and continuity?","Differentiable at a point ⇒ continuous there (the converse is false)"],
+["Applications of Derivatives","Second-derivative test for extrema?","At a critical point f′ = 0: f″ < 0 gives a maximum, f″ > 0 gives a minimum"],
+["Integrals","Integral of xⁿ dx?","xⁿ⁺¹/(n + 1) + C, for n ≠ −1"],
+["Differential Equations","Integrating factor of dy/dx + Py = Q?","IF = e^(∫P dx)"],
+["Vectors","Dot product of a and b?","a · b = |a||b| cosθ"],
+["3D Geometry","Relation between direction cosines l, m, n?","l² + m² + n² = 1"],
+["Probability","Bayes’ theorem?","P(A|B) = P(B|A)P(A) / P(B)"],
+["Statistics","Formula for variance?","σ² = Σ(x − mean)² / n"]]};
+const XC={P:{
+"Units & Measurements":[["Number of significant figures in 0.00450?","3 (leading zeros don’t count; the trailing zero after the decimal does)"]],
+"Kinematics":[["Range of a projectile launched at speed u and angle θ?","R = u² sin2θ / g (maximum at 45°)"],["Maximum height of a projectile?","H = u² sin²θ / 2g"],["Time of flight of a projectile?","T = 2u sinθ / g"]],
+"Laws of Motion":[["Newton’s second law in terms of momentum?","F = dp/dt"]],
+"Work, Energy & Power":[["Power in terms of force and velocity?","P = F·v"]],
+"Rotational Motion":[["Relation between torque and angular acceleration?","τ = Iα"]],
+"Gravitation":[["Orbital velocity close to Earth’s surface?","v = √(gR), about 7.9 km/s"]],
+"Solids & Liquids":[["Terminal velocity of a sphere in a viscous fluid?","v = 2r²(ρ − σ)g / 9η (Stokes’ law)"]],
+"Thermodynamics":[["Work done by an ideal gas in an isothermal expansion?","W = nRT ln(V₂/V₁)"],["Efficiency of a Carnot engine?","η = 1 − T₂/T₁ (temperatures in kelvin)"],["Relation between Cp and Cv for an ideal gas?","Cp − Cv = R"]],
+"Kinetic Theory":[["RMS speed of gas molecules?","v = √(3RT/M)"]],
+"Oscillations & Waves":[["Wave speed in terms of frequency and wavelength?","v = fλ"]],
+"Electrostatics":[["Electric field due to a point charge?","E = kq/r²"],["Capacitance of a parallel-plate capacitor?","C = ε₀A/d"],["Energy stored in a capacitor?","U = ½CV²"]],
+"Current Electricity":[["Ohm’s law?","V = IR"],["Resistance of a wire in terms of resistivity?","R = ρL/A"],["Power dissipated in a resistor?","P = I²R = V²/R"]],
+"Magnetism":[["Magnetic field at the centre of a circular loop?","B = μ₀I / 2R"],["Magnetic field inside a long solenoid?","B = μ₀nI"],["Force per unit length between two parallel wires?","F/L = μ₀I₁I₂ / 2πd"]],
+"EMI & AC":[["RMS value of an AC current with peak I₀?","I₀/√2"]],
+"EM Waves":[["Which EM waves have the highest frequency?","Gamma rays"]],
+"Optics":[["Snell’s law?","n₁ sinθ₁ = n₂ sinθ₂"],["Mirror formula?","1/v + 1/u = 1/f"],["Condition for constructive interference in Young’s double slit?","Path difference = nλ"]],
+"Dual Nature":[["de Broglie wavelength?","λ = h/p = h/mv"]],
+"Atoms & Nuclei":[["Mass–energy relation?","E = mc²"]],
+"Electronic Devices":[["Role of a p–n junction diode in a rectifier?","Converts AC into DC by conducting in one direction only"]]},
+C:{
+"Mole Concept":[["Molarity formula?","M = moles of solute / volume of solution in litres"]],
+"Atomic Structure":[["Maximum electrons in the shell with principal quantum number n?","2n²"]],
+"Chemical Bonding":[["Hybridisation of carbon in ethene?","sp²"],["Bond order of O₂ by molecular orbital theory?","2 (and it is paramagnetic)"],["Which has a dipole moment: CO₂, H₂O or BF₃?","H₂O (the other two are non-polar)"]],
+"States of Matter":[["Boyle’s law?","At constant temperature, PV is constant"]],
+"Chemical Thermodynamics":[["Relation between ΔH and ΔU?","ΔH = ΔU + Δn(g)RT"],["Hess’s law?","The total enthalpy change is the same whether a reaction takes one step or several"],["Standard enthalpy of formation of an element in its standard state?","Zero"]],
+"Chemical Equilibrium":[["Relation between Kp and Kc?","Kp = Kc(RT)^Δn"]],
+"Ionic Equilibrium":[["Henderson–Hasselbalch equation for a buffer?","pH = pKa + log([salt]/[acid])"]],
+"Redox Reactions":[["An oxidising agent is the species that?","Gains electrons (and is itself reduced)"]],
+"Solutions":[["Colligative properties depend on?","The number of solute particles, not their nature"]],
+"Electrochemistry":[["Faraday’s first law of electrolysis?","Mass deposited is proportional to the charge passed (m = Z·I·t)"],["Relation between ΔG° and E°cell?","ΔG° = −nFE°"],["Value of the Faraday constant?","About 96,500 C/mol"]],
+"Chemical Kinetics":[["Arrhenius equation?","k = A e^(−Ea/RT)"]],
+"Periodic Table":[["Trend in ionisation enthalpy?","Generally increases across a period and decreases down a group"]],
+"s-Block Elements":[["Flame colour of sodium?","Golden yellow"]],
+"p-Block Elements":[["Where is the inert pair effect most prominent?","Heavier p-block elements (the lower oxidation state is more stable, e.g. Pb²⁺)"]],
+"d & f Block":[["Why are many transition metal compounds coloured?","d–d electron transitions in partly filled d orbitals"]],
+"Coordination Compounds":[["Crystal field splitting in an octahedral complex?","The d orbitals split into t₂g (lower energy) and e_g (higher energy)"],["IUPAC name of K₄[Fe(CN)₆]?","Potassium hexacyanidoferrate(II)"],["Spin-only magnetic moment formula?","μ = √(n(n + 2)) BM, where n is the number of unpaired electrons"]],
+"Metallurgy":[["Main reducing agent in the iron blast furnace?","Carbon monoxide (from coke)"]],
+"General Organic Chemistry":[["Which type of carbocation is most stable?","Tertiary (more hyperconjugation and +I effect)"],["What is resonance?","Delocalisation of π electrons, described by several contributing structures"],["Hückel’s rule for aromaticity?","(4n + 2) π electrons in a planar, cyclic, conjugated ring"]],
+"Hydrocarbons":[["Products of reductive ozonolysis of an alkene?","Aldehydes or ketones"]],
+"Haloalkanes & Haloarenes":[["Saytzeff’s rule?","Elimination gives the more substituted (more stable) alkene as the major product"]],
+"Alcohols, Phenols & Ethers":[["Oxidising a primary alcohol with excess oxidant gives?","A carboxylic acid (via the aldehyde)"]],
+"Aldehydes, Ketones & Acids":[["Cannizzaro reaction needs?","An aldehyde with no α-hydrogen, in concentrated base"]],
+"Amines":[["Which amines give an alkali-soluble product with Hinsberg’s reagent?","Primary amines"]],
+"Biomolecules":[["Monomer unit of starch?","α-D-glucose"]],
+"Polymers":[["Natural rubber is a polymer of?","Isoprene (2-methylbuta-1,3-diene)"]]},
+M:{
+"Sets & Relations":[["Number of relations from set A to set B?","2^(|A|·|B|)"]],
+"Functions":[["What is (f∘g)(x)?","f(g(x))"]],
+"Complex Numbers":[["Value of i²?","−1"],["Polar form of a complex number z?","z = r(cosθ + i sinθ) = re^(iθ)"],["Key identities for the cube roots of unity ω?","ω³ = 1 and 1 + ω + ω² = 0"]],
+"Quadratic Equations":[["Sum and product of the roots of ax² + bx + c = 0?","−b/a and c/a"]],
+"Sequences & Series":[["nth term of a GP?","aₙ = arⁿ⁻¹"]],
+"Permutations & Combinations":[["Arrangements of n distinct objects in a row?","n!"]],
+"Binomial Theorem":[["Sum of all binomial coefficients in (1 + x)ⁿ?","2ⁿ"]],
+"Matrices & Determinants":[["Determinant of the 2×2 matrix [a b; c d]?","ad − bc"],["Determinant of a product?","|AB| = |A||B|"],["When does AX = B have a unique solution?","When |A| ≠ 0"]],
+"Trigonometry":[["Formula for sin(A + B)?","sinA cosB + cosA sinB"]],
+"Inverse Trigonometry":[["Value of sin⁻¹x + cos⁻¹x?","π/2, for x in [−1, 1]"]],
+"Straight Lines":[["Slope-intercept form of a line?","y = mx + c"]],
+"Circles":[["General equation of a circle?","x² + y² + 2gx + 2fy + c = 0, with centre (−g, −f)"]],
+"Conic Sections":[["Parabola with vertex at the origin, opening right?","y² = 4ax"]],
+"Limits":[["Value of lim (x→0) (eˣ − 1)/x?","1"],["Value of lim (x→∞) (1 + 1/x)ˣ?","e"],["L’Hôpital’s rule?","For 0/0 or ∞/∞ forms, lim f/g = lim f′/g′"]],
+"Continuity & Differentiability":[["Condition for continuity at x = a?","lim (x→a) f(x) = f(a)"]],
+"Applications of Derivatives":[["Slope of the tangent to y = f(x) at x = a?","f′(a)"]],
+"Integrals":[["Integral of sin x dx?","−cos x + C"],["Integral of 1/x dx?","ln|x| + C"],["Integration by parts formula?","∫u dv = uv − ∫v du"]],
+"Differential Equations":[["Order of a differential equation?","The order of the highest derivative present"]],
+"Vectors":[["Magnitude of the cross product a × b?","|a||b| sinθ"]],
+"3D Geometry":[["Distance between (x₁, y₁, z₁) and (x₂, y₂, z₂)?","√((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)"]],
+"Probability":[["Probability of A or B?","P(A∪B) = P(A) + P(B) − P(A∩B)"],["Conditional probability P(A|B)?","P(A∩B) / P(B)"],["Mean of a binomial distribution?","np (and the variance is npq)"]],
+"Statistics":[["Mean deviation about the mean?","Σ|x − mean| / n"]]}};
+for(const k in XC)for(const h in XC[k])XC[k][h].forEach(([q,a])=>FC[k].push([h,q,a]));
+let fs="P",fi=0,fshow=false;
+const CHEERS=["Nice work! One step closer.","That’s how it’s done!","Another one down. You’re building momentum.","Proud of that effort.","Look at you go!"];
+const QUOTES=["You don’t need to feel ready. You just need to start for 10 minutes.","Small steps still move you forward. Finish one quest.","Compare yourself to yesterday, not to anyone else.","Mistakes in practice are free. They’re how marks get fixed before exam day.","Confidence is built by finishing things, so finish a small one now.","Slow progress is still progress. Keep your streak alive.","Hard topics feel hard because you’re growing. Stay with it.","One page, one problem, one session. Start the timer.","Every topper started as a beginner who kept showing up.","A bad mock is information, not a verdict."];
+const EX=[["jm","JEE Main (Session 1)","2027-01-20","20 Jan 2027"],["pcb","MHT-CET PCB","2027-04-08","8 Apr 2027, tentative"],["pcm","MHT-CET PCM","2027-04-16","16 Apr 2027, tentative"],["ja","JEE Advanced","2027-05-23","23 May 2027"]];
+const SIDE={read:["Read one extra article","Skim a chapter you haven’t opened yet"],write:["Write a 5-sentence summary of what you learned today","Draft one practice answer"],practice:["Solve 3 extra practice problems","Redo one problem you got wrong"],review:["Review yesterday’s notes for 10 minutes","Quiz yourself on 5 key terms"],focus:["Do one 20-minute distraction-free sprint","Tidy your desk, then study 15 more minutes"]};
+const AVS=["🦊","🐼","🦉","🐙","🦄","🐲","🐸","🦁"];
+const TITLES=["Rookie","Apprentice","Scholar","Adept","Sage","Master","Legend"];
+const BADGES=[
+["🌱","First step","Complete your first quest",s=>s.done>=1],
+["📚","Bookworm","Finish 5 Reading quests",s=>(s.c.read||0)>=5],
+["🖋️","Scribe","Finish 5 Writing quests",s=>(s.c.write||0)>=5],
+["⚗️","Alchemist","Finish 5 Practice quests",s=>(s.c.practice||0)>=5],
+["🧠","Memory keeper","Finish 5 Review quests",s=>(s.c.review||0)>=5],
+["🔭","Laser focus","Finish 5 Deep focus quests",s=>(s.c.focus||0)>=5],
+["🐉","Boss slayer","Beat 3 Boss quests",s=>s.boss>=3],
+["🌈","All-rounder","Finish a quest in every category",s=>Object.keys(CATS).every(k=>s.c[k])],
+["🌟","Perfect day","Finish every quest on a day with 3 or more",s=>s.perfect>=1],
+["🔥","On fire","Reach a 3-day streak",s=>s.best>=3],
+["🏆","Week warrior","Reach a 7-day streak",s=>s.best>=7],
+["💪","Comeback","Finish a quest after missing one",s=>s.comeback],
+["🚀","Overachiever","Exceed the goal on 3 quests",s=>s.over>=3],
+["🧭","Side hustler","Finish 3 side quests",s=>s.side>=3],
+["⏱️","Timer master","Finish 10 focus sprints",s=>s.ft>=10],
+["🍀","Lucky charm","Finish 3 lucky quests",s=>s.lk>=3],
+["🦉","Marathon","Study 4 hours or more in one day",s=>s.maxh>=240],
+["👑","Legend","Reach level 10",s=>s.lvl>=10],
+["🎯","Mock debut","Log your first mock test",s=>s.mk>=1],
+["📈","On the up","Beat your previous mock score twice",s=>s.imp>=2],
+["🥉","Halfway there","Score 50% or more on a mock",s=>s.mbest>=50],
+["🥇","Sharpshooter","Score 75% or more on a mock",s=>s.mbest>=75],
+["📝","Test veteran","Log 10 mock tests",s=>s.mk>=10],
+["📓","Revision habit","Complete 10 revision checks",s=>s.rvn>=10],
+["🪄","Sharp memory","Rate 4 or 5 out of 5 on 5 revisions",s=>s.rvg>=5],
+["⚡","Quiz starter","Finish your first quick quiz",s=>s.qn>=1],
+["💯","Perfect five","Score 5 out of 5 on a quick quiz",s=>s.qpf>=1],
+["🧩","Quiz regular","Finish 10 quick quizzes",s=>s.qn>=10],
+["📚","Paper chaser","Log 3 real past papers",s=>s.pyn>=3],
+["🗓️","Year by year","Log past papers from 5 different years",s=>s.pyy>=5]
+].map(([i,n,d,t],k)=>({i,n,d,t,r:"ccccccrrrrerrrerelcrreerecrrre"[k],h:[15,16,17].includes(k)}));
+let friends={},me=null,tab="q",sort="wk",cat="read",amt=1,open=null,canW=true,av=AVS[0],offer=null,hide="";
+function newOffer(){const k=Object.keys(CATS),c=k[Math.floor(Math.random()*k.length)],l=SIDE[c];offer={c,t:l[Math.floor(Math.random()*l.length)]}}
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const goalsOf=p=>(Array.isArray(p&&p.goals)?p.goals:[]).filter(x=>x&&SIZES[x.z]&&CATS[x.c]&&typeof x.d==="string");
+function stat(p){
+ const g=goalsOf(p),by={},c={};let xp=0,done=0,boss=0,perfect=0,comeback=false,minMiss="9",best=0,run=0,over=0,side=0,wx=0,lk=0,ch=0,maxh=0,bb=Array.isArray(p.b)?p.b:[],sh=bb.filter(x=>x=="s0").length,sp=Array.isArray(p.sp)?p.sp:[],ft=sp.length,wk=wkOf(new Date());
+ g.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x);if(x.s==2&&x.d<minMiss)minMiss=x.d});
+ g.forEach(x=>{if(x.s==1||x.s==3){done++;xp+=pts(x);if(x.d>=wk)wx+=pts(x);if(lucky(x))lk++;if(x.s==3)over++;if(x.q)side++;c[x.c]=(c[x.c]||0)+1;if(x.z==3)boss++;if(x.d>minMiss)comeback=true}});
+ const now=new Date();
+ for(let i=119;i>=0;i--){
+  const d=new Date(now);d.setDate(d.getDate()-i);const a0=by[key(d)]||[],a=a0.filter(x=>!x.q);
+  const dn=a0.filter(x=>x.s==1||x.s==3).length,bad=a.filter(x=>x.s==2||(x.s==0&&i>0)).length;
+  if(a.length>=3&&a.every(x=>x.s==1||x.s==3)){perfect++;xp+=20;ch+=10+hz(key(d))%31}
+  maxh=Math.max(maxh,a0.filter(x=>x.s==1||x.s==3).reduce((t,x)=>t+(x.a?x.a*UNIT[x.c][1]:0),0));
+  if(dn&&!bad)run++;else if(i==0&&!bad){}else if(sh>0&&i>0){sh--}else run=0;
+  best=Math.max(best,run);
+ }
+ xp+=ft*15;wx+=sp.filter(d=>d>=wk).length*15;
+ const fkl=p.fk&&typeof p.fk=="object"?Object.keys(p.fk).filter(k=>/^[PCM]\d{1,3}$/.test(k)&&p.fk[k]==1&&FC[k[0]][+k.slice(1)]):[],fcn=fkl.length,fcfull=["P","C","M"].some(c=>fkl.filter(k=>k[0]==c).length>=FC[c].length);
+ const qzl=(Array.isArray(p.qz)?p.qz:[]).filter(q=>q&&typeof q.d=="string"&&q.t>0&&q.t<=20&&q.s>=0&&q.s<=q.t).slice(-300),qn=qzl.length,qpf=qzl.filter(q=>q.s==q.t&&q.t>=5).length;qzl.forEach(q=>{const x=q.s*4+5;xp+=x;if(q.d>=wk)wx+=x});
+ const rvl=(Array.isArray(p.rv)?p.rv:[]).filter(r=>r&&typeof r.d=="string"&&r.m>=0).slice(-400),rvn=rvl.length,rvg=rvl.filter(r=>r.m>=4).length;xp+=rvn*10;wx+=rvl.filter(r=>r.d>=wk).length*10;
+ const mks=(Array.isArray(p.mk)?p.mk:[]).filter(m=>m&&m.t>0&&isFinite(m.s)&&typeof m.d=="string").slice(-200);let mk=mks.length,imp=0,mbest=0,pv=null;const pyl=mks.filter(m=>m.y>=2000&&m.y<=2030),pyn=pyl.length,pyy=new Set(pyl.map(m=>+m.y)).size;
+ mks.forEach(m=>{const pc=Math.max(0,Math.min(100,m.s/m.t*100));mbest=Math.max(mbest,pc);let x=40+Math.round(pc/2)+(m.y?15:0);if(pv!==null&&pc>pv){x+=25;imp++}pv=pc;xp+=x;if(m.d>=wk)wx+=x});
+ const lvl=Math.floor(Math.sqrt(xp/40))+1;
+ const s={xp,done,over,side,ft,lk,wx,ch,maxh,mk,imp,mbest,rvn,rvg,qn,qpf,pyn,pyy,fcn,fcfull,coins:Math.max(0,Math.floor(xp/4)+ch-bb.reduce((t,id)=>t+(PRICE[id]||0),0)),boss,perfect,comeback,best,streak:run,c,lvl,lo:40*(lvl-1)**2,hi:40*lvl**2};
+ s.badges=BADGES.filter(b=>b.t(s));return s;
+}
+const nameOf=p=>String(p&&p.name||"Player").slice(0,18);
+const avOf=p=>String(p&&p.av||"🦊").slice(0,4);
+function toast(t){const d=document.createElement("div");d.textContent=t;$("#toast").append(d);setTimeout(()=>d.remove(),2700)}
+function note(t){$("#msg").hidden=!t;$("#msg").textContent=t||""}
+function store(){try{localStorage.setItem("sq1",JSON.stringify(me));localStorage.setItem("sq1f",JSON.stringify(friends))}catch(e){note("This browser can’t save progress. Keep this tab open.")}}
+function save(mut){
+ const before=stat(me),next={...me,goals:goalsOf(me).map(x=>({...x}))};mut(next);
+ const after=stat(next);me=next;render();
+ store();
+ if(after.xp>before.xp)toast("+"+(after.xp-before.xp)+" XP"+(after.over>before.over?" with exceeded bonus":""));
+ if(after.done>before.done)toast(CHEERS[Math.floor(Math.random()*CHEERS.length)]);
+ if(after.imp>before.imp)toast("📈 You beat your last mock score. Real progress!");
+ if(after.lvl>before.lvl)toast("Level up! You’re now level "+after.lvl);
+ after.badges.filter(b=>!before.badges.includes(b)).forEach(b=>toast(b.i+" Badge unlocked: "+b.n));
+ if(after.ch>before.ch)toast("🎁 Mystery chest: +"+(after.ch-before.ch)+" coins");
+}
+const qrow=g=>`<li class="q s${g.s}"><span class="ic">${CATS[g.c][0]}</span><div class="t"><b>${esc(g.t)}</b><br><span class="tag">${CATS[g.c][1]}</span>${g.q?`<span class="tag x">Side quest</span>`:`<span class="tag">${lbl(g)}</span>`}${lucky(g)?`<span class="tag x">🍀 Lucky x2</span>`:""}<span class="tag x">+${pts(g)} XP</span>${g.s==3?`<span class="tag x">Exceeded</span>`:""}</div>`+
+ (!canW?"":g.s==0?`${g.q?`<div class="act"><button class="ok" data-a="done" data-id="${esc(g.id)}">Done</button><button data-a="skip" data-id="${esc(g.id)}">Skip</button></div>`:`<div class="act"><button class="ok" data-a="done" data-id="${esc(g.id)}">Done</button><button class="gold" data-a="over" data-id="${esc(g.id)}">Exceeded +${BONUS[g.c]}</button><button class="no" data-a="miss" data-id="${esc(g.id)}">Missed</button></div>`}`:`<div class="act"><button data-a="undo" data-id="${esc(g.id)}">Undo</button></div>`)+`</li>`;
+function render(){
+ $("#gate").hidden=!!me;$("#game").hidden=!me;
+ if(!me)return;
+ const s=stat(me),t=key(new Date()),g=goalsOf(me);
+ $("#add").hidden=!canW;
+ $("#hero").innerHTML=`<div class="av">${esc(avOf(me))}</div><div class="in"><b>${esc(nameOf(me))}</b> ${pet(s.lvl)} <small>${esc(me.ti||TITLES[Math.min(s.lvl-1,TITLES.length-1)])}, level ${s.lvl}</small><div class="bar"><i style="width:${Math.round((s.xp-s.lo)/(s.hi-s.lo)*100)}%"></i></div><small>${s.xp} XP, ${s.hi-s.xp} to next level. Streak: ${s.streak} 🔥 Coins: ${s.coins} 🪙</small></div>`;
+ const past=g.filter(x=>x.s==0&&x.d<t&&!x.q),td=g.filter(x=>x.d==t);
+ $("#past").innerHTML=past.length?`<div class="card"><b>Report in on earlier quests</b><p class="mu" style="margin:2px 0 10px">Did you finish these?</p><ul>${past.map(qrow).join("")}</ul></div>`:"";
+ const reg=td.filter(x=>!x.q),sq=td.filter(x=>x.q),can=canW&&reg.length>0&&reg.every(x=>x.s!=0)&&reg.some(x=>x.s==1||x.s==3)&&!sq.some(x=>x.s==0)&&sq.length<3&&hide!=t;
+ if(!can)offer=null;else if(!offer)newOffer();
+ $("#side").innerHTML=offer?`<div class="card"><b>Side quest unlocked</b><p class="mu" style="margin:2px 0 10px">You cleared today’s quests. Want a bonus challenge? It’s optional, and skipping costs you nothing.</p><div class="q s0" style="margin:0 0 10px"><span class="ic">${CATS[offer.c][0]}</span><div class="t"><b>${esc(offer.t)}</b><br><span class="tag">${CATS[offer.c][1]}</span><span class="tag x">+${SIZES[2][1]+BONUS[offer.c]} XP</span></div></div><div class="act"><button class="pri" data-side="yes">Accept</button><button data-side="new">Another idea</button><button data-side="no">Not now</button></div></div>`:"";
+ $("#today").innerHTML=`<b>Today’s quests</b><ul style="margin-top:8px">${td.length?td.map(qrow).join(""):`<li class="note">No quests yet. Accept your first one above.</li>`}</ul>`;
+ const rows=Object.entries(friends).map(([id,f])=>({id,p:{name:f.n,av:f.a},s:{xp:f.x,lvl:f.l,streak:f.k,best:f.b,done:f.d,mbest:f.bm||0,mk:f.mc||0,wx:f.wk==wkOf(new Date())?(f.w||0):0,badges:(f.g||[]).map(i=>BADGES[i]).filter(Boolean)}})).concat([{id:me.id,p:me,s}]);
+ const val=r=>sort=="wk"?r.s.wx:sort=="xp"?r.s.xp:sort=="streak"?r.s.streak:r.s.badges.length;
+ rows.sort((a,b)=>val(b)-val(a)||b.s.xp-a.s.xp);
+ $("#board").innerHTML=rows.map((r,i)=>`<li><button class="lb${r.id==me.id?" me":""}" data-open="${esc(r.id)}"><div class="top"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="av">${esc(avOf(r.p))}</span><span class="nm">${sort=="wk"&&i==0&&val(r)>0?"👑 ":""}${esc(nameOf(r.p))}${r.id==me.id?" (you)":""}<br><small>${pet(r.s.lvl)} Level ${r.s.lvl}, streak ${r.s.streak}</small></span><span class="sc">${val(r)}</span></div>`+
+  (open==r.id?`<div class="more">${r.s.badges.length?r.s.badges.map(b=>`<span title="${esc(b.n)}" style="font-size:26px">${b.i}</span>`).join(" "):`<small>No badges yet.</small>`}<br><small>${r.s.done} quests completed, ${r.s.xp} XP, best streak ${r.s.best}</small>${r.s.mk?`<br><small>Best mock: ${Math.round(r.s.mbest)}% across ${r.s.mk} test${r.s.mk>1?"s":""}</small>`:""}</div>`:"")+`</button></li>`).join("");
+ const wk0=wkOf(new Date()),left=7-((new Date().getDay()+6)%7),dmg=rows.reduce((a,r)=>a+(r.s.wx||0),0),hp=250*rows.length,bo=BOSSES[Math.floor(Date.parse(wk0)/6048e5)%BOSSES.length];
+ const du=me.du&&me.du.wk==wk0?rows.find(r=>r.id==me.du.id):null,opp=rows.filter(r=>r.id!=me.id);
+ $("#team").innerHTML=`<div class="card"><b>Season ends in ${left} day${left>1?"s":""}</b><br><small>Weekly XP resets every Monday. The leader wears the crown.</small></div><div class="card"><b>👹 Group boss: ${bo}</b><div class="bar"><i style="width:${Math.min(100,Math.round(dmg/hp*100))}%"></i></div><small>${dmg>=hp?"Defeated! Great teamwork.":dmg+" of "+hp+" damage dealt. Everyone’s weekly XP counts."}</small></div><div class="card"><b>⚔️ Duel</b>`+(du?`<p style="margin:6px 0">You ${s.wx} XP vs ${esc(nameOf(du.p))} ${du.s.wx} XP: <b>${s.wx>du.s.wx?"you’re ahead":s.wx<du.s.wx?"they’re ahead":"tied"}</b></p>`:"")+(opp.length?`<div class="act" style="margin-top:6px"><select id="dsel" aria-label="Opponent">${opp.map(r=>`<option value="${esc(r.id)}">${esc(nameOf(r.p))}</option>`).join("")}</select><button id="dgo">Challenge</button></div>`:`<p class="mu" style="margin:6px 0 0">Paste friends’ codes to find an opponent.</p>`)+`</div>`;
+ const th=SHOP.find(x=>x.id==me.th);document.documentElement.style.setProperty("--ac",th?th.v:"");
+ const ex=EX.find(x=>x[0]==me.tx)||EX[0],dl=Math.ceil((new Date(ex[2]+"T00:00:00")-new Date())/864e5),pend=td.filter(x=>!x.q&&x.s==0).length,tdone=td.filter(x=>x.s==1||x.s==3).length;
+ const cap=!td.length?"Pick one small quest to begin. Starting is the hardest part.":pend?"You’ve got this. Finish one quest and the next feels easier.":tdone?"Everything done for today. Be proud of that.":"Missed quests happen. Tomorrow is a fresh start.";
+ $("#mot").innerHTML=`<div class="card"><div class="chips" style="margin-top:0">`+EX.map(x=>`<button data-ex="${x[0]}" class="${x[0]==ex[0]?"on":""}">${x[1]}</button>`).join("")+`</div><div style="font-size:32px;font-weight:700;color:var(--gold)">${dl>0?dl+" days to go":dl==0?"Exam day. Give it your best.":"The exam window has started"}</div><small>${ex[1]} starts ${ex[3]}. Dates can change, so check the official sites.</small><p style="margin:10px 0 0"><b>${cap}</b>${s.streak>1?` You’re on a ${s.streak}-day streak. 🔥`:""}</p><p class="mu" style="margin:4px 0 0;font-style:italic">${QUOTES[hz(t+me.id)%QUOTES.length]}</p></div>`;
+ const pcOf=m=>Math.round(Math.max(0,m.s/m.t*100)),ml=Array.isArray(me.mk)?me.mk.filter(m=>m&&m.t>0&&isFinite(m.s)):[];
+ $("#mlist").innerHTML=ml.length?ml.slice(-4).reverse().map(m=>`<div class="row" style="justify-content:space-between"><span>${esc(String(m.e).slice(0,20))}${m.y?" "+esc(String(m.y))+(m.p?" "+esc(String(m.p).slice(0,30)):""):""}</span><b>${esc(String(m.s))}/${esc(String(m.t))} (${pcOf(m)}%)</b></div>`).join("")+`<small>${ml.length<2?"Your first mock is your baseline. Everything from here is progress.":pcOf(ml[ml.length-1])>pcOf(ml[ml.length-2])?"Trending up! 📈 Your work is showing.":"A dip is normal. Fix three mistakes and you’ll gain it back."}</small>`:"";
+ const yk=(d=>{d.setDate(d.getDate()-1);return key(d)})(new Date()),rvs=Array.isArray(me.rv)?me.rv.filter(r=>r&&r.id&&typeof r.d=="string"):[],lastRv=id=>rvs.filter(r=>r.id==id).slice(-1)[0],cnt=id=>rvs.filter(r=>r.id==id).length;
+ const rq=g.filter(x=>!x.q&&(x.s==1||x.s==3)&&((x.d==yk&&!cnt(x.id))||(lastRv(x.id)&&(lastRv(x.id).d==t||(lastRv(x.id).d==yk&&lastRv(x.id).m<=2&&cnt(x.id)<3))))),rdone=rq.filter(x=>lastRv(x.id)&&lastRv(x.id).d==t),rtodo=rq.filter(x=>!(lastRv(x.id)&&lastRv(x.id).d==t));
+ $("#rev").innerHTML=rq.length?`<div class="card"><b>📓 Revision sheet</b><p class="mu" style="margin:2px 0 4px">${rtodo.length?"Spend 5 minutes recalling yesterday’s work, then rate yourself out of 5. Be honest, it’s just for you. +10 XP each.":"Revision done for today. That’s how things stay in your head. 🎉"}</p>`+rtodo.map(x=>`<div style="margin-top:10px"><b>${CATS[x.c][0]} ${esc(x.t)}</b> <small>${x.d==yk?lbl(x):"second look"}</small><div class="chips">`+[0,1,2,3,4,5].map(m=>`<button data-rv="${esc(x.id)}" data-m="${m}">${m}/5</button>`).join("")+`</div></div>`).join("")+rdone.map(x=>`<div class="row" style="justify-content:space-between;margin-top:6px"><span>${CATS[x.c][0]} ${esc(x.t)}</span><b>${lastRv(x.id).m}/5</b></div>`).join("")+`</div>`:"";
+ const PYR=[2026,2025,2024,2023,2022,2021,2020,2019,2018,2017],pm=Array.isArray(me.mk)?me.mk.filter(m=>m&&m.y):[];
+ $("#ptrack").innerHTML=["JEE Main","JEE Advanced","MHT-CET"].map(e=>{const ys=new Set(pm.filter(m=>m.e==e).map(m=>+m.y));return `<div style="margin-bottom:8px"><b>${e}</b> <small>${PYR.filter(y=>ys.has(y)).length} of the last 10 years</small><div>`+PYR.map(y=>`<span class="tag" style="${ys.has(y)?"background:var(--ok);color:#06241a;font-weight:600":""}">${y}</span>`).join("")+`</div></div>`}).join("");
+ fcView();
+ const own=Array.isArray(me.b)?me.b:[];
+ $("#shop").innerHTML=`<div class="card"><b>🪙 ${s.coins} coins</b><br><small>Earn 1 coin per 4 XP, plus mystery chests on perfect days. A streak shield saves one missed day.</small></div><ul>`+SHOP.map(it=>{const n=own.filter(x=>x==it.id).length,eq=(it.k=="av"&&me.av==it.v)||(it.k=="th"&&me.th==it.id)||(it.k=="ti"&&me.ti==it.v);
+  return `<li class="q"><span class="ic">${{av:it.v,th:"🎨",ti:"🏷️",sh:"🛡️"}[it.k]}</span><div class="t"><b>${it.n}</b><br><span class="tag x">${it.p} coins</span>${it.k=="sh"?`<span class="tag">Owned: ${n}</span>`:""}</div>`+(n&&it.k!="sh"?`<button data-eq="${it.id}"${eq?" disabled":""}>${eq?"Equipped":"Equip"}</button>`:`<button class="pri" data-buy="${it.id}"${s.coins<it.p?" disabled":""}>Buy</button>`)+`</li>`}).join("")+`</ul>`;
+ $("#badges").innerHTML=BADGES.map(b=>{const got=s.badges.includes(b),sh=got||!b.h;return `<div class="bd ${got?"got":"lock"} r${b.r}"><div class="e">${sh?b.i:"❓"}</div><b>${sh?b.n:"Secret badge"}</b><br><small>${sh?b.d:"Keep playing to discover it."}</small><br><span class="rt">${RN[b.r]}</span></div>`}).join("");
+}
+function chips(el,items,cur,fn){el.innerHTML=items.map(([k,l])=>`<button data-k="${k}" class="${k==cur?"on":""}">${l}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;fn(b.dataset.k);$$("#"+el.id+" button").forEach(x=>x.classList.toggle("on",x==b))}}
+chips($("#cats"),Object.entries(CATS).map(([k,v])=>[k,v[0]+" "+v[1]]),cat,k=>{cat=k;amt=UNIT[k][2][1];amts()});
+function amts(){chips($("#sizes"),UNIT[cat][2].map(v=>[v,v+" "+UNIT[cat][0]+(v==1?"":"s")]),amt,k=>amt=+k)}
+amts();
+$("#avs").innerHTML=AVS.map(a=>`<button class="${a==av?"on":""}">${a}</button>`).join("");
+$("#avs").onclick=e=>{const b=e.target.closest("button");if(!b)return;av=b.textContent;$$("#avs button").forEach(x=>x.classList.toggle("on",x==b))};
+$("#go").onclick=()=>{const n=$("#nm").value.trim();if(n.length<2){$("#nm").focus();return}
+ me={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:n,av,goals:[]};store();render()};
+$("#addb").onclick=()=>{const v=$("#gt").value.trim();if(v.length<2){$("#gt").focus();return}
+ $("#gt").value="";save(n=>n.goals.push({id:Date.now().toString(36),t:v,c:cat,a:amt,z:(m=>m<45?1:m<120?2:3)(amt*UNIT[cat][1]),d:key(new Date()),s:0}))};
+$("#gt").onkeydown=e=>{if(e.key=="Enter")$("#addb").click()};
+$("#side").onclick=e=>{const b=e.target.closest("[data-side]");if(!b)return;const a=b.dataset.side;
+ if(a=="new"){newOffer();render()}
+ else if(a=="no"){hide=key(new Date());render()}
+ else if(a=="yes"&&offer){const o=offer;offer=null;save(n=>n.goals.push({id:Date.now().toString(36),t:o.t,c:o.c,z:2,q:1,d:key(new Date()),s:0}))}};
+$("#t-q").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const m={done:1,miss:2,undo:0,over:3}[b.dataset.a];if(b.dataset.a=="skip"){save(n=>{n.goals=n.goals.filter(y=>y.id!=b.dataset.id)});return}
+ save(n=>{const x=n.goals.find(y=>y.id==b.dataset.id);if(x)x.s=m})};
+$("#sorts").onclick=e=>{const b=e.target.closest("button");if(!b)return;sort=b.dataset.s;$$("#sorts button").forEach(x=>x.classList.toggle("on",x==b));render()};
+$("#board").onclick=e=>{const b=e.target.closest("[data-open]");if(!b)return;open=open==b.dataset.open?null:b.dataset.open;render()};
+$$(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$(".tabs button").forEach(x=>x.classList.toggle("on",x==b));["q","b","a","s","c"].forEach(k=>$("#t-"+k).hidden=k!=tab)});
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),unb=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
+const num=v=>Math.max(0,Math.min(1e6,Math.floor(+v||0)));
+const mine=()=>{const s=stat(me);return "SQ1."+b64({i:me.id,n:nameOf(me),a:avOf(me),x:s.xp,l:s.lvl,k:s.streak,b:s.best,d:s.done,w:s.wx,bm:Math.round(s.mbest),mc:s.mk,wk:wkOf(new Date()),g:s.badges.map(b=>BADGES.indexOf(b)),t:Date.now()})};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){prompt("Copy this:",t)}};
+$("#cpy").onclick=()=>copy(mine(),"Code copied. Paste it in the group chat.");
+$("#bun").onclick=()=>copy([mine(),...Object.values(friends).map(f=>f.c)].join("\n"),"All codes copied");
+$("#bak").onclick=()=>copy("SQB1."+b64(me),"Backup copied. Keep it somewhere safe.");
+$("#addc").onclick=()=>{let n=0;($("#codes").value.match(/SQB?1\.[A-Za-z0-9+\/=]+/g)||[]).forEach(c=>{try{const o=unb(c.slice(c.indexOf(".")+1));
+ if(c[2]=="B"){if(o&&o.id&&Array.isArray(o.goals)&&confirm("Restore this backup? It replaces the progress on this device.")){me={id:String(o.id),name:nameOf(o),av:avOf(o),goals:goalsOf(o)};n++}return}
+ const i=String(o.i||"").slice(0,30),t=Math.floor(+o.t)||0;if(!/^[a-z0-9]{3,30}$/.test(i)||(me&&i==me.id))return;if(friends[i]&&friends[i].t>=t)return;
+ friends[i]={n:String(o.n||"Player").slice(0,18),a:String(o.a||"🦊").slice(0,4),x:num(o.x),l:Math.max(1,num(o.l)),k:num(o.k),b:num(o.b),d:num(o.d),w:num(o.w),bm:num(o.bm),mc:num(o.mc),wk:String(o.wk||"").slice(0,10),g:(Array.isArray(o.g)?o.g:[]).map(Number).filter(v=>v>=0&&v<BADGES.length),t,c};n++}catch(e){}});
+ $("#codes").value="";if(me)store();render();toast(n?"Updated "+n+" player"+(n>1?"s":""):"No new codes found")};
+const QB=[
+["P","SI unit of magnetic flux?",["Tesla","Weber","Henry","Gauss"],1,"Flux = B × A, so 1 Wb = 1 T·m²."],
+["P","A ball is thrown up at 20 m/s (g = 10 m/s²). Maximum height?",["10 m","20 m","40 m","200 m"],1,"h = v²/2g = 400/20 = 20 m."],
+["P","Dimensional formula of work (energy)?",["MLT⁻²","ML²T⁻²","ML²T⁻³","MLT⁻¹"],1,"Work = force × distance = MLT⁻² × L = ML²T⁻²."],
+["P","Resistors of 6 Ω and 3 Ω are in parallel. Equivalent resistance?",["9 Ω","4.5 Ω","2 Ω","0.5 Ω"],2,"(6 × 3)/(6 + 3) = 18/9 = 2 Ω."],
+["P","Kinetic energy of a 2 kg mass moving at 3 m/s?",["6 J","9 J","18 J","3 J"],1,"KE = ½mv² = ½ × 2 × 9 = 9 J."],
+["P","Power of a lens of focal length 50 cm?",["+0.5 D","+2 D","+50 D","+5 D"],1,"P = 1/f (f in metres) = 1/0.5 = 2 D."],
+["P","Focal length of a plane mirror is?",["Zero","Infinite","1 m","Equal to its radius"],1,"A plane mirror has an infinite radius of curvature, so f is infinite."],
+["P","A 10 N force acts on a 2 kg body. Its acceleration?",["20 m/s²","5 m/s²","0.2 m/s²","12 m/s²"],1,"a = F/m = 10/2 = 5 m/s²."],
+["C","Atomic number of carbon?",["4","6","8","12"],1,"Carbon has 6 protons."],
+["C","pH of a neutral solution at 25 °C?",["0","7","10","14"],1,"Pure water has [H⁺] = 10⁻⁷ M, so pH = 7."],
+["C","Which of these is a noble gas?",["Nitrogen","Argon","Chlorine","Hydrogen"],1,"Argon is in group 18."],
+["C","Chemical formula of common salt?",["NaOH","KCl","NaCl","Na₂CO₃"],2,"Table salt is sodium chloride, NaCl."],
+["C","Avogadro’s number is about?",["6.022 × 10²³","6.022 × 10²⁰","3.011 × 10²³","6.022 × 10²⁶"],0,"One mole contains 6.022 × 10²³ particles."],
+["C","Functional group present in alcohols?",["–COOH","–OH","–CHO","–NH₂"],1,"Alcohols contain the hydroxyl (–OH) group."],
+["C","Number of electrons in Na⁺ (atomic number 11)?",["11","10","12","9"],1,"Na loses one electron, so 11 − 1 = 10."],
+["C","Moles in 36 g of water? (H = 1, O = 16)",["1","2","3","0.5"],1,"Molar mass of H₂O is 18 g/mol, so 36/18 = 2 mol."],
+["M","Derivative of sin x?",["cos x","−cos x","−sin x","tan x"],0,"d/dx (sin x) = cos x."],
+["M","Value of log₁₀ 1000?",["1","2","3","10"],2,"1000 = 10³, so the log is 3."],
+["M","Derivative of x³ at x = 2?",["6","8","12","3"],2,"d/dx x³ = 3x², and 3 × 4 = 12."],
+["M","Roots of x² − 5x + 6 = 0?",["1 and 6","2 and 3","−2 and −3","−1 and 6"],1,"(x − 2)(x − 3) = 0."],
+["M","Value of sin 30°?",["√3/2","1/2","1","1/√2"],1,"sin 30° = 1/2."],
+["M","∫ 2x dx = ?",["x² + C","2x² + C","x + C","2 + C"],0,"∫ 2x dx = x² + C."],
+["M","Value of 5! ?",["25","60","120","720"],2,"5! = 5 × 4 × 3 × 2 × 1 = 120."],
+["M","Distance between (0, 0) and (3, 4)?",["5","7","12","25"],0,"√(3² + 4²) = √25 = 5."]];
+const SUB={P:"Physics",C:"Chemistry",M:"Maths"};let qs=null,qsv="X";
+function qzView(){const e=$("#qz");
+ if(!qs){e.innerHTML=`<select id="qsub" aria-label="Quiz subject">`+[["X","Mixed"],["P","Physics"],["C","Chemistry"],["M","Maths"]].map(([k,l])=>`<option value="${k}"${k==qsv?" selected":""}>${l}</option>`).join("")+`</select><p style="margin:8px 0 0"><button class="pri" data-q="start">Start 5-question quiz</button></p>`;return}
+ if(qs.done){e.innerHTML=`<div style="font-size:30px;font-weight:700;color:var(--gold)">${qs.sc} / ${qs.list.length}</div><p style="margin:4px 0 8px"><b>+${qs.sc*4+5} XP.</b> ${qs.sc>=4?"Excellent! That’s real knowledge.":qs.sc>=2?"Good effort. Review what you missed and try again.":"Every wrong answer is a free lesson. Try another round."}</p><button class="pri" data-q="again">Play again</button>`;return}
+ const q=qs.list[qs.i],a=qs.pick!==null;
+ e.innerHTML=`<small>Question ${qs.i+1} of ${qs.list.length}, ${SUB[q[0]]}</small><p style="margin:6px 0 10px"><b>${esc(q[1])}</b></p>`+q[2].map((o,k)=>`<button class="lb${a&&k==q[3]?" ok":""}${a&&k==qs.pick&&k!=q[3]?" no":""}" data-q="o" data-i="${k}"${a?" disabled":""}>${esc(o)}</button>`).join("")+(a?`<p style="margin:6px 0"><b>${qs.pick==q[3]?"Correct! 🎉":"Not this time."}</b> ${esc(q[4])}</p><button class="pri" data-q="next">${qs.i+1<qs.list.length?"Next question":"Finish"}</button>`:"")}
+$("#quiz").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const a=b.dataset.q;
+ if(a=="start"||a=="again"){const t=key(new Date());if((Array.isArray(me.qz)?me.qz:[]).filter(x=>x.d==t).length>=3){toast("3 quizzes today is plenty. Rest up or revise!");return}
+  const sv=a=="start"?$("#qsub").value:qs.sub;qsv=sv;
+  const list=QB.filter(q=>sv=="X"||q[0]==sv).sort(()=>Math.random()-.5).slice(0,5).map(q=>{const ix=[0,1,2,3].sort(()=>Math.random()-.5);return [q[0],q[1],ix.map(k=>q[2][k]),ix.indexOf(q[3]),q[4]]});
+  qs={sub:sv,list,i:0,sc:0,pick:null,done:false};qzView()}
+ else if(a=="o"&&qs&&qs.pick===null){qs.pick=+b.dataset.i;if(qs.pick==qs.list[qs.i][3])qs.sc++;qzView()}
+ else if(a=="next"&&qs){if(qs.i+1<qs.list.length){qs.i++;qs.pick=null;qzView()}else{qs.done=true;const r=qs;save(n=>{n.qz=[...(Array.isArray(n.qz)?n.qz:[]),{d:key(new Date()),sub:r.sub,s:r.sc,t:r.list.length}].slice(-300)});qzView()}}};
+$("#pyr").innerHTML=[2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013].map(y=>`<option>${y}</option>`).join("");
+$("#pgo").onclick=()=>{const sc=parseFloat($("#psc").value),to=parseFloat($("#pto").value),y=+$("#pyr").value;
+ if(!(to>0&&to<=2000)||!isFinite(sc)||sc>to||sc<-to){toast("Enter your score and the total marks");return}
+ const t=key(new Date());if((Array.isArray(me.mk)?me.mk:[]).filter(m=>m.d==t).length>=3){toast("That’s 3 papers today. Rest up!");return}
+ const pp=$("#ppp").value.trim().slice(0,30);$("#psc").value="";$("#pto").value="";$("#ppp").value="";
+ save(n=>{n.mk=[...(Array.isArray(n.mk)?n.mk:[]),{d:t,e:$("#pex").value,s:sc,t:to,y,p:pp}].slice(-200)})};
+const fcOrd=c=>{const L=FC[c];return [...new Set(L.map(x=>x[0]))].flatMap(h=>L.map((x,i)=>i).filter(i=>L[i][0]==h))};
+function fcView(){const L=FC[fs],ord=fcOrd(fs),fk=me.fk&&typeof me.fk=="object"?me.fk:{},ix=ord[fi],c=L[ix],n=ord.filter(i=>fk[fs+i]==1).length,inCh=ord.filter(i=>L[i][0]==c[0]);
+ $("#fsub").innerHTML=[["P","Physics"],["C","Chemistry"],["M","Maths"]].map(([k,l])=>`<button data-f="${k}" class="${k==fs?"on":""}">${l}</button>`).join("");
+ $("#fc").innerHTML=`<p class="mu" style="margin:0 0 8px">${n} of ${L.length} cards marked “Got it”. Review as often as you like.</p><select id="fch" aria-label="Chapter">`+[...new Set(L.map(x=>x[0]))].map(h=>{const ids=ord.filter(i=>L[i][0]==h),dn=ids.filter(i=>fk[fs+i]==1).length;return `<option value="${ord.indexOf(ids[0])}"${h==c[0]?" selected":""}>${dn==ids.length?"✓ ":""}${esc(h)} (${dn}/${ids.length})</option>`}).join("")+`</select><div class="card" data-f="flip" style="margin-top:10px;min-height:150px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center"><small>${esc(c[0])}, card ${inCh.indexOf(ix)+1} of ${inCh.length}${fk[fs+ix]==1?", mastered ✓":""}</small><p style="font-size:19px;font-weight:600;margin:8px 0">${esc(c[1])}</p>${fshow?`<hr style="width:100%;border:1px dashed var(--bd)"><p style="font-size:18px;color:var(--gold);margin:8px 0">${esc(c[2])}</p>`:`<small>Tap the card to see the answer</small>`}</div><div class="act" style="justify-content:center"><button data-f="prev">Previous</button>`+(fshow?`<button class="ok" data-f="got">Got it</button><button data-f="again">Again</button>`:"")+`<button data-f="next">Next</button></div>`}
+$("#t-c").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;const a=b.dataset.f,N=FC[fs].length;
+ if(a=="P"||a=="C"||a=="M"){fs=a;fi=0;fshow=false}
+ else if(a=="flip")fshow=!fshow;
+ else if(a=="prev"){fi=(fi+N-1)%N;fshow=false}
+ else if(a=="next"||a=="again"){fi=(fi+1)%N;fshow=false}
+ else if(a=="got"){const id=fs+fcOrd(fs)[fi];if(!(me.fk&&me.fk[id]==1))save(n=>{n.fk=n.fk&&typeof n.fk=="object"?n.fk:{};n.fk[id]=1});fi=(fi+1)%N;fshow=false}
+ fcView()};
+$("#t-c").onchange=e=>{if(e.target.id=="fch"){fi=+e.target.value;fshow=false;fcView()}};
+$("#rev").onclick=e=>{const b=e.target.closest("[data-rv]");if(!b)return;const m=+b.dataset.m,id=b.dataset.rv,t=key(new Date());
+ save(n=>{n.rv=Array.isArray(n.rv)?n.rv:[];if(!n.rv.some(r=>r.id==id&&r.d==t))n.rv=[...n.rv,{id,d:t,m}].slice(-400)});
+ toast(m>=4?"Solid! That’s locked in. 🔒":m>=2?"Getting there. An honest check is a good one.":"No worries. We’ll bring it back tomorrow for another look.")};
+$("#mot").onclick=e=>{const b=e.target.closest("[data-ex]");if(b)save(n=>{n.tx=b.dataset.ex})};
+$("#mgo").onclick=()=>{const sc=parseFloat($("#msc").value),to=parseFloat($("#mto").value);
+ if(!(to>0&&to<=2000)||!isFinite(sc)||sc>to||sc<-to){toast("Enter your score and the total marks");return}
+ const t=key(new Date());if((Array.isArray(me.mk)?me.mk:[]).filter(m=>m.d==t).length>=3){toast("That’s 3 mocks today. Rest up!");return}
+ $("#msc").value="";$("#mto").value="";save(n=>{n.mk=[...(Array.isArray(n.mk)?n.mk:[]),{d:t,e:$("#mex").value,s:sc,t:to}].slice(-200)})};
+$("#team").onclick=e=>{if(e.target.id=="dgo"){const v=$("#dsel").value;if(v)save(n=>{n.du={id:v,wk:wkOf(new Date())}})}};
+$("#t-s").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const id=b.dataset.buy||b.dataset.eq,it=SHOP.find(x=>x.id==id);if(!it)return;
+ if(b.dataset.buy){if(stat(me).coins<it.p)return;save(n=>{n.b=[...(Array.isArray(n.b)?n.b:[]),id]});toast("Bought: "+it.n)}
+ else save(n=>{if(it.k=="av")n.av=it.v;else if(it.k=="th")n.th=id;else n.ti=it.v})};
+let fend=0,ftm;
+const fclock=()=>{const r=Math.max(0,Math.round((fend-Date.now())/1000));$("#fclock").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");if(r<=0&&fend){clearInterval(ftm);fend=0;$("#fgo").textContent="Start 25-minute sprint";$("#fclock").textContent="25:00";if(me)save(n=>{n.sp=[...(Array.isArray(n.sp)?n.sp:[]),key(new Date())].slice(-300)})}};
+$("#fgo").onclick=()=>{if(fend){clearInterval(ftm);fend=0;$("#fclock").textContent="25:00";$("#fgo").textContent="Start 25-minute sprint";return}fend=Date.now()+25*6e4;$("#fgo").textContent="Stop";ftm=setInterval(fclock,1000);fclock()};
+try{me=JSON.parse(localStorage.getItem("sq1"))}catch(e){}
+try{friends=JSON.parse(localStorage.getItem("sq1f"))||{}}catch(e){}
+if(!me||typeof me!="object"||!me.id)me=null;
+qzView();
+render();
+</script></body></html>
